@@ -2,7 +2,7 @@
 
 ---
 
-# ⚡ OpenSTA + VSDBabySoC Timing Analysis
+#  OpenSTA + VSDBabySoC Timing Analysis
 
 A **complete Docker-based guide** to installing and running [OpenSTA](https://github.com/parallaxsw/OpenSTA) for:
 
@@ -12,7 +12,7 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 
 ---
 
-## 🧩 Repository Structure
+##  Repository Structure
 
 | Path                                             | Description                          |
 | ------------------------------------------------ | ------------------------------------ |
@@ -43,7 +43,7 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 
 ---
 
-## 💡 Inline Timing Analysis
+##  Inline Timing Analysis
 
 | Command                                                | Function                 | Explanation                              |
 | ------------------------------------------------------ | ------------------------ | ---------------------------------------- |
@@ -59,7 +59,7 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 
 ---
 
-## 🛠️ Yosys Synthesis Example
+##  Yosys Synthesis Example
 
 | Command                                | Description              |
 | -------------------------------------- | ------------------------ |
@@ -78,7 +78,7 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 
 ---
 
-## ⚡ SPEF-Based Analysis
+##  SPEF-Based Analysis
 
 | Command                                      | Description               |
 | -------------------------------------------- | ------------------------- |
@@ -91,7 +91,7 @@ Includes **post-layout RC** effects → realistic delay/slack calculation.
 
 ---
 
-## 📊 Advanced Reports
+##  Advanced Reports
 
 | Report Command                                                    | Purpose                                     |
 | ----------------------------------------------------------------- | ------------------------------------------- |
@@ -103,7 +103,7 @@ Includes **post-layout RC** effects → realistic delay/slack calculation.
 
 ---
 
-## 📜 TCL Script Automation
+##  TCL Script Automation
 
 **File:** `min_max_delays.tcl`
 
@@ -135,7 +135,7 @@ bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenST
 
 ---
 
-## 🧩 VSDBabySoC Timing Analysis
+##  VSDBabySoC Timing Analysis
 
 Create two directories — timing_libs and BabySoC — within the examples folder, and populate them with the required files.
 
@@ -191,7 +191,7 @@ bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenST
 There are a total of three lines containing syntax errors.
 ---
 
-## 🌡️ PVT Corner Analysis
+##  PVT Corner Analysis
 
 | Corner Type              | Examples                                      | Timing Focus       |
 | ------------------------ | --------------------------------------------- | ------------------ |
@@ -287,7 +287,7 @@ bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenST
 
 ---
 
-## 📈 Output Reports
+##  Output Reports
 
 | File Name                 | Description                  |
 | ------------------------- | ---------------------------- |
@@ -299,4 +299,24 @@ bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenST
 
 ---
 
+![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/Screenshot%202025-10-11%20102223.png)
 
+**Timing Summary**
+
+![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/timing%20summary%20week%203.png)
+
+#### sta_tns.txt timing graph
+
+![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_tns%20week%203.png)
+
+#### sta_wns.tex timing graph
+
+![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_wns%20week%203.png)
+
+#### sta_worst_max_slac.txt timing graph
+
+![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_worst_max_slack%20week%203.png)
+
+#### sta_worst_min_slac.txt timing graph
+
+![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_worst_min_slack%20week%203.png)
