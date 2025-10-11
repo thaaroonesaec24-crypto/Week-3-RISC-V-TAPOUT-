@@ -305,18 +305,18 @@ bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenST
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/timing%20summary%20week%203.png)
 
-#### sta_tns.txt timing graph
+#### 1. sta_tns.txt timing graph
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_tns%20week%203.png)
 
-#### sta_wns.tex timing graph
+#### 2. sta_wns.tex timing graph
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_wns%20week%203.png)
 
-#### sta_worst_max_slac.txt timing graph
+#### 3. sta_worst_max_slac.txt timing graph
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_worst_max_slack%20week%203.png)
 
-#### sta_worst_min_slac.txt timing graph
+#### 4. sta_worst_min_slac.txt timing graph
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/sta_worst_min_slack%20week%203.png)
