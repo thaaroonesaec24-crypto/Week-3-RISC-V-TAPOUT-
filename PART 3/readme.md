@@ -92,10 +92,8 @@ STA Reports / Slack Summary
 | ----- | ------------------------------------------------------------ | ---------------------------- |
 | **1** | `git clone https://github.com/parallaxsw/OpenSTA.git`        | Clone official OpenSTA       |
 |       | `cd OpenSTA`                                                 | Enter source directory       |
-| **2** | `docker build --file Dockerfile.ubuntu22.04 --tag opensta .` |                              |
-|       | ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/docker%20run%20-i%20-v%20%24HOME_data%20opensta%20week%203.png)                                                               | Build Docker image           |
-| **3** | `docker run -i -v $HOME:/data opensta`                        |                              |
-|       | ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/docker%20run%20-i%20-v%20%24HOME_data%20opensta%20%20week%203.png) | Launch interactive container |
+| **2** | `docker build --file Dockerfile.ubuntu22.04 --tag opensta .`![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/docker%20run%20-i%20-v%20%24HOME_data%20opensta%20week%203.png)                                                               | Build Docker image           |
+| **3** | `docker run -i -v $HOME:/data opensta`![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/docker%20run%20-i%20-v%20%24HOME_data%20opensta%20%20week%203.png) | Launch interactive container |
 
 > You should now see the `%` prompt → **OpenSTA shell** ready.
 
@@ -151,7 +149,7 @@ Includes **post-layout RC** effects → realistic delay/slack calculation.
 
 ##  Advanced Reports
 
-| Report Command                                                    | Purpose                                     |
+| Report Command  / Output                                                    | Purpose                                     |
 | ----------------------------------------------------------------- | ------------------------------------------- |
 | `report_checks -digits 4 -fields capacitance`![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/Report%20Timing%20with%20Capacitance%2C%20Slew%2C%20Input%20Pins%2C%20and%20Fanout%20week%203.png.png)                     | Show net capacitance per stage              |
 | `report_checks -fields [list capacitance slew input_pins fanout]` | Add slew/fanout data                        |
