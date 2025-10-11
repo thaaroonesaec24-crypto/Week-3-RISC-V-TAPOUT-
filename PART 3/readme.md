@@ -12,6 +12,37 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 
 ---
 
+A **comprehensive Docker-based guide** for performing **Static Timing Analysis (STA)** on both simple designs and the complete **VSDBabySoC** system.  
+This repository demonstrates how to integrate OpenSTA with post-synthesis netlists, PVT-corner analysis, and realistic parasitic data.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/OpenSTA-Docker-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Technology-Sky130-orange?style=for-the-badge">
+  <img src="https://img.shields.io/badge/SoC-VSDBabySoC-green?style=for-the-badge">
+  <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge">
+</p>
+
+---
+
+##  Objective
+
+Introduction to Static Timing Analysis (STA) concepts with practical 
+experiments using OpenSTA. 
+
+---
+
+##  Key Features
+
+-  **Fully automated Docker build** (no local dependencies)
+-  **Post-synthesis STA** for complete SoC (VSDBabySoC)
+-  **Setup, Hold, and Slew** analysis via TCL automation
+-  **Multi-corner (PVT) timing exploration**
+-  **Parasitic-aware (SPEF)** delay extraction
+-  **Power, capacitance, and fanout reporting**
+-  **Reusable, script-driven flow** for any RTL/SoC
+
+---
+
 ##  Repository Structure
 
 | Path                                             | Description                          |
@@ -27,6 +58,33 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 | `examples/BabySoC/timing_libs/`                  | Liberty libs for SoC                 |
 
 ---
+
+## Project Architecture Overview
+
+Below is the conceptual workflow from RTL → Timing Reports:
+
+
+
+RTL / Synthesized Netlist
+│
+▼
+Liberty (.lib) files ──► OpenSTA Engine
+│ │
+▼ ▼
+SDC (Constraints) ──► Setup & Hold Analysis
+│
+▼
+STA Reports / Slack Summary
+
+
+**Core Tools Used:**
+
+| Tool / Library | Purpose |
+| --------------- | -------- |
+| **OpenSTA** | Static Timing Analyzer for gate-level and SoC designs |
+| **Yosys** | Logic synthesis and schematic generation |
+| **Sky130 PDK** | Standard-cell libraries for open-source process node |
+| **Docker** | Encapsulates all dependencies for reproducibility |
 
 ## ⚙️ Installation Steps
 
@@ -97,9 +155,9 @@ Includes **post-layout RC** effects → realistic delay/slack calculation.
 | ----------------------------------------------------------------- | ------------------------------------------- |
 | `report_checks -digits 4 -fields capacitance`![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/Report%20Timing%20with%20Capacitance%2C%20Slew%2C%20Input%20Pins%2C%20and%20Fanout%20week%203.png.png)                     | Show net capacitance per stage              |
 | `report_checks -fields [list capacitance slew input_pins fanout]` | Add slew/fanout data                        |
-| `report_power`                                                    | Display internal, switching & leakage power |
-| `report_pulse_width_checks`                                       | Verify min pulse width on clocks            |
-| `report_units`                                                    | Show unit definitions (ns, fF, mA, nW…)     |
+| `report_power`![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/report%20power%20week%203.png)                                                   | Display internal, switching & leakage power |
+| `report_pulse_width_checks` ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/report%20pulse%20width%20week%203.png)                                      | Verify min pulse width on clocks            |
+| `report_units` ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/report%20unit%20week%203.png)                                                   | Show unit definitions (ns, fF, mA, nW…)     |
 
 ---
 
@@ -176,6 +234,38 @@ report_checks -path_delay min_max
 ```bash
 bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenSTA/examples/timing_libs/examples/BabySoC/vsdbabysoc_min_max_delays.tcl
 ```
+
+---
+
+##  Understanding the Flow
+
+The **VSDBabySoC** timing flow uses OpenSTA in combination with:
+1. **Liberty (.lib)** files for standard cells and IPs (DAC, PLL)
+2. **Synthesized Verilog (.v)** for gate-level representation
+3. **SDC files** for defining timing constraints (clocks, I/O)
+4. **TCL scripts** for automating PVT sweeps and analysis
+
+Each analysis step includes:
+- Loading of appropriate PVT libraries  
+- Netlist linking  
+- Constraint application  
+- Setup/Hold checks and reporting  
+
+---
+
+##  Verifying and Interpreting Results
+
+| Metric | Description | Ideal Condition |
+| ------- | ------------ | ---------------- |
+| **WNS (Worst Negative Slack)** | Indicates the worst setup violation | ≥ 0 ns |
+| **TNS (Total Negative Slack)** | Sum of all setup violations | 0 ns |
+| **Hold Slack** | Indicates timing margin between data and clock | ≥ 0 ns |
+| **Capacitance / Slew / Fanout** | Electrical characteristics of each path | Within limits defined by .lib |
+
+**Example Interpretation:**
+- If `WNS = -0.45ns → Setup violation exists`
+- If `Hold Slack = +0.08ns → Hold margin safe`
+- If `TNS = 0 → Timing closed successfully`
 
 ---
 
