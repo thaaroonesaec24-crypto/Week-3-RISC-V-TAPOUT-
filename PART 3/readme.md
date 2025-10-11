@@ -10,6 +10,51 @@ A **complete Docker-based guide** to installing and running [OpenSTA](https://gi
 * full **VSDBabySoC** post-synthesis timing
 * **multi-corner PVT** verification
 
+Here’s a clean, well-structured **Table of Contents (ToC)** you can paste **right after your title**
+(`OpenSTA + VSDBabySoC Timing Analysis`) in your `README.md`:
+
+---
+
+## 📑 Table of Contents
+
+1. [Overview](#overview)
+2. [Objective](#objective)
+3. [Key Features](#key-features)
+4. [Repository Structure](#repository-structure)
+5. [Project Architecture Overview](#project-architecture-overview)
+6. [Core Tools Used](#core-tools-used)
+7. [⚙️ Installation Steps](#️-installation-steps)
+8. [Inline Timing Analysis](#inline-timing-analysis)
+9. [Yosys Synthesis Example](#yosys-synthesis-example)
+10. [SPEF-Based Analysis](#spef-based-analysis)
+11. [Advanced Reports](#advanced-reports)
+12. [TCL Script Automation](#tcl-script-automation)
+13. [VSDBabySoC Timing Analysis](#vsdbabysoc-timing-analysis)
+14. [Understanding the Flow](#understanding-the-flow)
+15. [Verifying and Interpreting Results](#verifying-and-interpreting-results)
+16. [⚠️ Common Errors and Fixes](#️-common-errors-and-fixes)
+17. [PVT Corner Analysis](#pvt-corner-analysis)
+18. [Output Reports](#output-reports)
+19. [Timing Summary](#timing-summary)
+20. [References and Further Reading](#references-and-further-reading)
+
+---
+
+✅ **Tip:**
+At the bottom of your README, you can optionally add this section:
+
+```markdown
+## References and Further Reading
+- [OpenSTA GitHub Repository](https://github.com/The-OpenROAD-Project/OpenSTA)
+- [VSDBabySoC GitHub Repository](https://github.com/kunalg123/VSDBabySoC)
+- [SkyWater Sky130 PDK Documentation](https://skywater-pdk.readthedocs.io/)
+- [Yosys Open Synthesis Suite](https://yosyshq.net/yosys/)
+```
+
+Would you like me to **add this ToC into your current README** (with improved section headers and anchor links formatted properly)?
+That would make it fully ready for GitHub rendering.
+
+
 ---
 
 A **comprehensive Docker-based guide** for performing **Static Timing Analysis (STA)** on both simple designs and the complete **VSDBabySoC** system.  
