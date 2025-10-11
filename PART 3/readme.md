@@ -432,7 +432,7 @@ bash docker run -it -v /home/vboxuser:/data opensta /data/VLSI/VSDBabySoC/OpenST
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/Screenshot%202025-10-11%20102223.png)
 
-**Timing Summary**
+ ## Timing Summary
 
 ![](https://github.com/thaaroonesaec24-crypto/Week-3-RISC-V-TAPOUT-/blob/main/images/timing%20summary%20week%203.png)
 
